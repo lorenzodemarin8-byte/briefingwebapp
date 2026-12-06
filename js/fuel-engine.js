@@ -80,7 +80,9 @@ function getFuelCalculations(data, state) {
   const baseEstTow = Number(weights.est_tow) || (baseEstZfw + tkofFuel);
   const baseEstLdw = Number(weights.est_ldw) || (baseEstZfw + estimatedLandingFuel);
 
-  const updatedTow = baseEstTow + deltaTotalFuel;
+  // TOW must reflect the ordered block fuel after taxi-out fuel has been deducted.
+  // This keeps General and Fuel synchronized with the current fuel order.
+  const updatedTow = baseEstZfw + Math.max(0, actualBlockFuel - taxiFuel);
   const updatedLw = baseEstLdw + deltaTotalFuel;
 
   // Limiti strutturali e operativi da TLR
