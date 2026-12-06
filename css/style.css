@@ -3963,3 +3963,25 @@ canvas#signature-pad, canvas#submit-signature-pad { width: 100%; height: 100%; d
   color: var(--orange-text);
   font-weight: 600;
 }
+
+
+/* Requested brand blue for entered values and Dashboard Accept Flight. */
+#accept-flight-btn,
+#accept-flight-btn:hover,
+#accept-flight-btn:focus {
+  background: #2171B5;
+  border-color: #2171B5;
+  color: #fff;
+}
+.act-weight-input,
+.brf-select,
+.brf-text-input,
+.navlog-input,
+.brf-block-input,
+#briefing-journey-times-container input {
+  color: #2171B5;
+}
+#briefing-journey-times-container .jl-times-table tbody tr:not(.jl-summary-row) td:nth-child(2),
+#briefing-journey-times-container .jl-times-table tbody tr:not(.jl-summary-row) td:nth-child(3) {
+  font-weight: 400;
+}
