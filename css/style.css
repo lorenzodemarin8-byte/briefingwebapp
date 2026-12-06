@@ -3908,3 +3908,58 @@ canvas#signature-pad, canvas#submit-signature-pad { width: 100%; height: 100%; d
   #briefing-journey-times-container .jl-time-input { width: 88px; font-size: 12px; }
   #briefing-journey-times-container .jl-fuel-input { width: 90px; }
 }
+
+
+/* Journey Log refinement: summary rows continue the OOOI table without a second header. */
+#briefing-journey-times-container .jl-duration-spacer td {
+  height: 13px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#briefing-journey-times-container .jl-summary-row td {
+  background: transparent;
+  border-bottom: 0;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+#briefing-journey-times-container .jl-summary-row td:first-child {
+  color: var(--text);
+  font-weight: 600;
+}
+#briefing-journey-times-container .jl-summary-row td:last-child {
+  color: transparent;
+}
+
+/* Use the exact blue of the Briefing sidebar status dots for actions and entered values. */
+.btn-primary,
+.fi-actions .btn-primary {
+  background: var(--tab-active);
+  border-color: var(--tab-active);
+}
+.btn-primary:hover,
+.fi-actions .btn-primary:hover {
+  background: var(--btn-hover);
+  border-color: var(--btn-hover);
+}
+.act-weight-input,
+.brf-select,
+.brf-text-input,
+.navlog-input,
+.brf-block-input,
+#briefing-journey-times-container input {
+  color: var(--tab-active);
+}
+#briefing-journey-times-container input::placeholder {
+  color: var(--text-2);
+}
+
+/* Journey Log deltas share the Dashboard early/late color convention. */
+#briefing-journey-times-container .delta-early {
+  color: var(--green-text);
+  font-weight: 600;
+}
+#briefing-journey-times-container .delta-late {
+  color: var(--orange-text);
+  font-weight: 600;
+}
