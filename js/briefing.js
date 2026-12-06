@@ -309,7 +309,7 @@ function renderBriefingMenu() {
 
   const journeyDefs = [
     ['Flight Times and Fuel', 'section:journey-times', 'Flight Times and Fuel'],
-    ['Duty Assignments', 'section:duty-assignments', 'Duty Assignment & Delays']
+    ['Duty Assignment', 'section:duty-assignments', 'Duty Assignment']
   ];
   const journeyLog = journeyDefs.map(def =>
     briefingPageButton(def[0], def[1], 'data-section="' + def[2] + '"')).join('');
@@ -468,7 +468,7 @@ function selectBriefingPage(item) {
     const el = document.getElementById('briefing-journey-times-container');
     if (el) el.style.display = 'flex';
     if (typeof renderJourneyTimes === 'function') renderJourneyTimes(flight);
-  } else if (section === 'Duty Assignment & Delays') {
+  } else if (section === 'Duty Assignment') {
     const el = document.getElementById('briefing-journey-delays-container');
     if (el) el.style.display = 'flex';
     if (typeof renderJourneyDelays === 'function') renderJourneyDelays(flight);
