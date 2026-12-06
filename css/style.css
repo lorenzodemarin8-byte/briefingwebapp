@@ -3805,3 +3805,107 @@ canvas#signature-pad, canvas#submit-signature-pad { width: 100%; height: 100%; d
   .dispatch-briefing-body { padding: 14px 14px 18px !important; }
   .dispatch-briefing-text { font-size: 13px; }
 }
+
+
+/* Journey Log: compact LIDO-style OOOI, delay and arrival-fuel tables. */
+#briefing-journey-times-container .jl-widget {
+  width: 100%;
+  margin: 0 0 14px;
+  flex: 0 0 auto;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  background: var(--card);
+  overflow: hidden;
+}
+#briefing-journey-times-container .jl-widget-body {
+  padding: 10px 16px 14px;
+}
+#briefing-journey-times-container .jl-times-table,
+#briefing-journey-times-container .jl-duration-table,
+#briefing-journey-times-container .jl-delays-table,
+#briefing-journey-times-container .jl-fuel-table {
+  table-layout: fixed;
+}
+#briefing-journey-times-container .jl-times-table th,
+#briefing-journey-times-container .jl-duration-table th,
+#briefing-journey-times-container .jl-delays-table th,
+#briefing-journey-times-container .jl-fuel-table th {
+  background: transparent;
+  border-bottom: 1px solid var(--inner-divider);
+  text-transform: uppercase;
+  letter-spacing: .025em;
+  font-size: 10px;
+}
+#briefing-journey-times-container .jl-times-table th:first-child,
+#briefing-journey-times-container .jl-duration-table th:first-child,
+#briefing-journey-times-container .jl-delays-table th:first-child,
+#briefing-journey-times-container .jl-fuel-table th:first-child {
+  width: 17%;
+}
+#briefing-journey-times-container .jl-times-table td,
+#briefing-journey-times-container .jl-duration-table td,
+#briefing-journey-times-container .jl-delays-table td,
+#briefing-journey-times-container .jl-fuel-table td {
+  padding: 8px 7px;
+  white-space: nowrap;
+}
+#briefing-journey-times-container .jl-times-table td:first-child,
+#briefing-journey-times-container .jl-duration-table td:first-child,
+#briefing-journey-times-container .jl-delays-table td:first-child,
+#briefing-journey-times-container .jl-fuel-table td:first-child {
+  color: var(--text);
+  font-weight: 500;
+}
+#briefing-journey-times-container .jl-time-input {
+  width: 108px;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 5px 6px;
+  color-scheme: light;
+}
+#briefing-journey-times-container .jl-delta-cell {
+  font-weight: 500;
+  color: var(--text-2);
+}
+#briefing-journey-times-container .jl-duration-table {
+  margin-top: 12px;
+}
+#briefing-journey-times-container .jl-summary-row td {
+  background: var(--panel);
+  border-bottom: 1px solid var(--panel-border);
+}
+#briefing-journey-times-container .jl-summary-row:last-child td {
+  border-bottom: 0;
+}
+#briefing-journey-times-container .jl-delays-table th:first-child { width: 25%; }
+#briefing-journey-times-container .jl-delays-table th:nth-child(2) { width: 22%; }
+#briefing-journey-times-container .jl-delay-min {
+  width: 76px;
+  max-width: 100%;
+}
+#briefing-journey-times-container .jl-delay-code {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  font-size: 12px;
+}
+#briefing-journey-times-container .jl-fuel-table th:first-child { width: 25%; }
+#briefing-journey-times-container .jl-fuel-input {
+  width: 112px;
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  #briefing-journey-times-container .jl-widget-body { padding: 8px 7px 12px; }
+  #briefing-journey-times-container .jl-times-table,
+  #briefing-journey-times-container .jl-duration-table,
+  #briefing-journey-times-container .jl-delays-table,
+  #briefing-journey-times-container .jl-fuel-table { font-size: 11px; }
+  #briefing-journey-times-container .jl-times-table td,
+  #briefing-journey-times-container .jl-duration-table td,
+  #briefing-journey-times-container .jl-delays-table td,
+  #briefing-journey-times-container .jl-fuel-table td { padding: 7px 3px; }
+  #briefing-journey-times-container .jl-times-table th:first-child,
+  #briefing-journey-times-container .jl-duration-table th:first-child { width: 13%; }
+  #briefing-journey-times-container .jl-time-input { width: 88px; font-size: 12px; }
+  #briefing-journey-times-container .jl-fuel-input { width: 90px; }
+}
