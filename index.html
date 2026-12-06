@@ -592,85 +592,95 @@
         </div>
         <!-- JOURNEY LOG - FLIGHT TIMES AND FUEL -->
         <div id="briefing-journey-times-container" class="briefing-general-container" style="display:none;">
-          <div class="widget">
-            <div class="widget-header gen-widget-header" style="justify-content: flex-start; padding: 12px 22px;">
-              <span class="gen-header-text" style="text-transform: none;">Journey Log - Flight Times (OOOI)</span>
+          <div class="widget jl-widget">
+            <div class="widget-header gen-widget-header" style="justify-content:flex-start; padding:12px 22px;">
+              <span class="gen-header-text" style="text-transform:none;">Flight Times (OOOI)</span>
             </div>
-            <div class="widget-body" style="padding: 16px;">
-              <table class="gen-data-table">
+            <div class="widget-body jl-widget-body">
+              <table class="gen-data-table jl-times-table">
                 <thead>
-                  <tr><th>PHASE</th><th>SCHEDULED</th><th>ESTIMATED</th><th>ACTUAL (UTC)</th><th>TIME &Delta;</th></tr>
+                  <tr><th></th><th>Scheduled</th><th>Estimated</th><th>Actual (UTC)</th><th>Time Delta</th></tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>OUT</strong> (Off Blocks)</td>
+                    <td><strong>OUT</strong></td>
                     <td id="jl-sched-out">--:--</td>
                     <td id="jl-est-out">--:--</td>
-                    <td><input type="text" id="jl-act-out" class="act-weight-input" placeholder="--:--" style="width:75px;"></td>
-                    <td id="jl-delta-out" style="font-weight:500;"></td>
+                    <td><input type="time" id="jl-act-out" class="act-weight-input jl-time-input" step="60" aria-label="Actual OUT time UTC"></td>
+                    <td id="jl-delta-out" class="jl-delta-cell">—</td>
                   </tr>
                   <tr>
-                    <td><strong>OFF</strong> (Takeoff)</td>
+                    <td><strong>OFF</strong></td>
                     <td id="jl-sched-off">--:--</td>
                     <td id="jl-est-off">--:--</td>
-                    <td><input type="text" id="jl-act-off" class="act-weight-input" placeholder="--:--" style="width:75px;"></td>
-                    <td id="jl-delta-off" style="font-weight:500;"></td>
+                    <td><input type="time" id="jl-act-off" class="act-weight-input jl-time-input" step="60" aria-label="Actual OFF time UTC"></td>
+                    <td id="jl-delta-off" class="jl-delta-cell">—</td>
                   </tr>
                   <tr>
-                    <td><strong>ON</strong> (Touchdown)</td>
+                    <td><strong>ON</strong></td>
                     <td id="jl-sched-on">--:--</td>
                     <td id="jl-est-on">--:--</td>
-                    <td><input type="text" id="jl-act-on" class="act-weight-input" placeholder="--:--" style="width:75px;"></td>
-                    <td id="jl-delta-on" style="font-weight:500;"></td>
+                    <td><input type="time" id="jl-act-on" class="act-weight-input jl-time-input" step="60" aria-label="Actual ON time UTC"></td>
+                    <td id="jl-delta-on" class="jl-delta-cell">—</td>
                   </tr>
                   <tr>
-                    <td><strong>IN</strong> (On Blocks)</td>
+                    <td><strong>IN</strong></td>
                     <td id="jl-sched-in">--:--</td>
                     <td id="jl-est-in">--:--</td>
-                    <td><input type="text" id="jl-act-in" class="act-weight-input" placeholder="--:--" style="width:75px;"></td>
-                    <td id="jl-delta-in" style="font-weight:500;"></td>
+                    <td><input type="time" id="jl-act-in" class="act-weight-input jl-time-input" step="60" aria-label="Actual IN time UTC"></td>
+                    <td id="jl-delta-in" class="jl-delta-cell">—</td>
                   </tr>
                 </tbody>
               </table>
-              <div style="display:flex; justify-content:space-around; background:var(--panel); padding:10px 14px; border-radius:6px; margin-top:14px; font-size:13px;">
-                <span><strong>Flight Time:</strong> <span id="jl-total-flight-time">--:--</span></span>
-                <span><strong>Block Time:</strong> <span id="jl-total-block-time">--:--</span></span>
-              </div>
+              <table class="gen-data-table jl-duration-table">
+                <thead><tr><th></th><th>Scheduled</th><th>Estimated</th><th>Actual</th></tr></thead>
+                <tbody>
+                  <tr class="jl-summary-row">
+                    <td><strong>Flight Time</strong></td>
+                    <td id="jl-sched-flight-time">--:--</td>
+                    <td id="jl-est-flight-time">--:--</td>
+                    <td id="jl-total-flight-time">--:--</td>
+                  </tr>
+                  <tr class="jl-summary-row">
+                    <td><strong>Block Time</strong></td>
+                    <td id="jl-sched-block-time">--:--</td>
+                    <td id="jl-est-block-time">--:--</td>
+                    <td id="jl-total-block-time">--:--</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
-          <div class="widget" style="margin-top:14px;">
-            <div class="widget-header gen-widget-header" style="justify-content: flex-start; padding: 12px 22px;">
-              <span class="gen-header-text" style="text-transform: none;">Journey Log - Fuel on Board (kg)</span>
+
+          <div class="widget jl-widget">
+            <div class="widget-header gen-widget-header" style="justify-content:flex-start; padding:12px 22px;">
+              <span class="gen-header-text" style="text-transform:none;">Delays</span>
             </div>
-            <div class="widget-body" style="padding: 16px;">
-              <table class="gen-data-table">
-                <thead>
-                  <tr><th>PHASE</th><th>PLANNED</th><th>ACTUAL</th><th>FUEL &Delta;</th></tr>
-                </thead>
+            <div class="widget-body jl-widget-body">
+              <table class="gen-data-table jl-delays-table">
+                <thead><tr><th>Delay</th><th>Min</th><th>IATA Delay Code</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Delay 1</strong></td><td><input type="number" min="1" id="jl-delay-1-min" class="act-weight-input jl-delay-min" placeholder="—" inputmode="numeric"></td><td><select id="jl-delay-1-code" class="brf-select jl-delay-code"><option value="">Select code</option></select></td></tr>
+                  <tr><td><strong>Delay 2</strong></td><td><input type="number" min="1" id="jl-delay-2-min" class="act-weight-input jl-delay-min" placeholder="—" inputmode="numeric"></td><td><select id="jl-delay-2-code" class="brf-select jl-delay-code"><option value="">Select code</option></select></td></tr>
+                  <tr><td><strong>Delay 3</strong></td><td><input type="number" min="1" id="jl-delay-3-min" class="act-weight-input jl-delay-min" placeholder="—" inputmode="numeric"></td><td><select id="jl-delay-3-code" class="brf-select jl-delay-code"><option value="">Select code</option></select></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="widget jl-widget">
+            <div class="widget-header gen-widget-header" style="justify-content:flex-start; padding:12px 22px;">
+              <span class="gen-header-text" style="text-transform:none;">Fuel</span>
+            </div>
+            <div class="widget-body jl-widget-body">
+              <table class="gen-data-table jl-fuel-table">
+                <thead><tr><th>Fuel</th><th>Actual (kg)</th><th>Burn Off (kg)</th><th>Fuel Delta (kg)</th></tr></thead>
                 <tbody>
                   <tr>
-                    <td>Off Block (Ramp)</td>
-                    <td id="jl-fuel-plan-ramp">---</td>
-                    <td><input type="number" id="jl-fuel-act-ramp" class="act-weight-input" placeholder="0" style="width:85px;"></td>
-                    <td id="jl-fuel-delta-ramp"></td>
-                  </tr>
-                  <tr>
-                    <td>Takeoff</td>
-                    <td id="jl-fuel-plan-tkof">---</td>
-                    <td><input type="number" id="jl-fuel-act-tkof" class="act-weight-input" placeholder="0" style="width:85px;"></td>
-                    <td id="jl-fuel-delta-tkof"></td>
-                  </tr>
-                  <tr>
-                    <td>Landing</td>
-                    <td id="jl-fuel-plan-lnd">---</td>
-                    <td><input type="number" id="jl-fuel-act-lnd" class="act-weight-input" placeholder="0" style="width:85px;"></td>
-                    <td id="jl-fuel-delta-lnd"></td>
-                  </tr>
-                  <tr>
-                    <td>On Block</td>
-                    <td id="jl-fuel-plan-in">---</td>
-                    <td><input type="number" id="jl-fuel-act-in" class="act-weight-input" placeholder="0" style="width:85px;"></td>
-                    <td id="jl-fuel-delta-in"></td>
+                    <td><strong>Arrival Fuel</strong></td>
+                    <td><input type="number" min="0" id="jl-fuel-act-lnd" class="act-weight-input jl-fuel-input" placeholder="—" inputmode="decimal"></td>
+                    <td id="jl-fuel-burn-off">—</td>
+                    <td id="jl-fuel-delta">—</td>
                   </tr>
                 </tbody>
               </table>
@@ -694,49 +704,6 @@
                   <tr><td>Dispatcher (DX)</td><td id="jl-crew-dx">OPS / DISPATCH</td><td>DX-CENTRAL</td></tr>
                 </tbody>
               </table>
-            </div>
-          </div>
-          <div class="widget" style="margin-top:14px;">
-            <div class="widget-header gen-widget-header" style="justify-content: flex-start; padding: 12px 22px;">
-              <span class="gen-header-text" style="text-transform: none;">Delays &amp; Irregularities (IATA Delay Codes)</span>
-            </div>
-            <div class="widget-body" style="padding: 16px;">
-              <div style="display:grid; grid-template-columns: 2fr 1fr 2fr; gap:12px; margin-bottom:12px; align-items:end;">
-                <div>
-                  <label class="drawer-label" for="jl-delay-code-select">IATA Delay Code</label>
-                  <select id="jl-delay-code-select" class="brf-select" style="width:100%; height:36px;">
-                    <option value="">No delay reported (On time)</option>
-                    <option value="11">11 - Late check-in / Acceptance</option>
-                    <option value="12">12 - Late passenger boarding</option>
-                    <option value="15">15 - Baggage processing</option>
-                    <option value="21">21 - Cargo documentation / loading</option>
-                    <option value="41">41 - Aircraft defects / Maintenance</option>
-                    <option value="43">43 - Ramp handling equipment</option>
-                    <option value="44">44 - Late cabin cleaning</option>
-                    <option value="45">45 - Late fuelling / Fuel bowser delay</option>
-                    <option value="46">46 - Late catering</option>
-                    <option value="71">71 - Weather at departure</option>
-                    <option value="72">72 - Weather at destination</option>
-                    <option value="75">75 - De-icing / Anti-icing</option>
-                    <option value="81">81 - ATFM slot / Air traffic flow management</option>
-                    <option value="82">82 - ATC equipment failure</option>
-                    <option value="89">89 - ATC enroute restriction</option>
-                    <option value="93">93 - Aircraft rotation / Late incoming aircraft</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="drawer-label" for="jl-delay-min">Minutes</label>
-                  <input type="number" id="jl-delay-min" class="act-weight-input" placeholder="0" style="width:100%; height:36px;">
-                </div>
-                <div>
-                  <label class="drawer-label" for="jl-delay-remarks">Remarks</label>
-                  <input type="text" id="jl-delay-remarks" class="brf-text-input" placeholder="e.g. TSAT delayed due to slot" style="height:36px;">
-                </div>
-              </div>
-              <div style="text-align:right;">
-                <button class="btn-primary" id="jl-save-delay-btn" style="padding:8px 16px;">Save to Journey Log</button>
-              </div>
-              <div id="jl-saved-delays-list" style="margin-top:14px;"></div>
             </div>
           </div>
         </div>
