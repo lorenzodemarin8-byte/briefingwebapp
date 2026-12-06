@@ -834,8 +834,25 @@ function etopsFormatFuel(value) {
 function etopsFormatCoordinate(lat, lon) {
   const latitude = etopsNumber(lat), longitude = etopsNumber(lon);
   if (latitude === null || longitude === null) return '—';
-  return Math.abs(latitude).toFixed(3) + (latitude < 0 ? 'S' : 'N') + ' / ' +
-    Math.abs(longitude).toFixed(3) + (longitude < 0 ? 'W' : 'E');
+
+  // SimBrief's OFP prints critical positions as degrees + decimal minutes
+  // (e.g. N5747.4 W01850.5). Use the same notation and precision here so
+  // the EDTO/ETOPS table can be compared directly with the source OFP.
+  const toDegreesMinutes = (coordinate, isLatitude) => {
+    let degrees = Math.floor(Math.abs(coordinate));
+    let minutes = Math.round((Math.abs(coordinate) - degrees) * 600) / 10;
+    if (minutes >= 60) {
+      degrees += 1;
+      minutes = 0;
+    }
+    const hemisphere = coordinate < 0
+      ? (isLatitude ? 'S' : 'W')
+      : (isLatitude ? 'N' : 'E');
+    return hemisphere + String(degrees).padStart(isLatitude ? 2 : 3, '0') +
+      minutes.toFixed(1).padStart(4, '0');
+  };
+
+  return toDegreesMinutes(latitude, true) + ' / ' + toDegreesMinutes(longitude, false);
 }
 function getEtopsData(data) {
   return normalizeSimBriefList(data && data.etops).filter(Boolean)
