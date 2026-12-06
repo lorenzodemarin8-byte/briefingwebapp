@@ -123,9 +123,17 @@ function renderJourneyTimes(flight) {
     [['out', 'sched_out'], ['off', 'sched_off'], ['on', 'sched_on'], ['in', 'sched_in']]
       .forEach(([phase, scheduledKey]) => {
         const actual = actualUnix[phase], scheduled = Number(times[scheduledKey]);
-        setT('jl-delta-' + phase, actual && Number.isFinite(scheduled)
-          ? ((Math.round((actual - scheduled) / 60) > 0 ? '+' : '') +
-            Math.round((actual - scheduled) / 60) + 'm') : '—');
+        const deltaElement = document.getElementById('jl-delta-' + phase);
+        const deltaMinutes = actual && Number.isFinite(scheduled)
+          ? Math.round((actual - scheduled) / 60) : null;
+        setT('jl-delta-' + phase, deltaMinutes !== null
+          ? ((deltaMinutes > 0 ? '+' : '') + deltaMinutes + 'm') : '—');
+        if (deltaElement) {
+          deltaElement.classList.remove('delta-early', 'delta-late');
+          if (deltaMinutes !== null && deltaMinutes !== 0) {
+            deltaElement.classList.add(deltaMinutes < 0 ? 'delta-early' : 'delta-late');
+          }
+        }
       });
 
     const scheduledFlight = jlDurationBetween(times.sched_off, times.sched_on);
@@ -151,9 +159,17 @@ function renderJourneyTimes(flight) {
     const plannedBurn = Number.isFinite(plannedBlockFuel) && Number.isFinite(plannedLandingFuel)
       ? plannedBlockFuel - plannedLandingFuel : null;
     setT('jl-fuel-burn-off', actualBurn === null ? '—' : jlFormatFuel(actualBurn));
-    setT('jl-fuel-delta', actualBurn === null || plannedBurn === null
-      ? '—' : ((Math.round(actualBurn - plannedBurn) > 0 ? '+' : '') +
-        jlFormatFuel(actualBurn - plannedBurn)));
+    const fuelDeltaElement = document.getElementById('jl-fuel-delta');
+    const fuelDelta = actualBurn === null || plannedBurn === null
+      ? null : Math.round(actualBurn - plannedBurn);
+    setT('jl-fuel-delta', fuelDelta === null
+      ? '—' : ((fuelDelta > 0 ? '+' : '') + jlFormatFuel(fuelDelta)));
+    if (fuelDeltaElement) {
+      fuelDeltaElement.classList.remove('delta-early', 'delta-late');
+      if (fuelDelta !== null && fuelDelta !== 0) {
+        fuelDeltaElement.classList.add(fuelDelta < 0 ? 'delta-early' : 'delta-late');
+      }
+    }
 
     const delays = [1, 2, 3].map(index => ({
       min: document.getElementById('jl-delay-' + index + '-min')?.value || '',
